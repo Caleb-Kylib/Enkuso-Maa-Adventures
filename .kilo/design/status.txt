@@ -1,0 +1,8 @@
+guests=200:text/html; charset=utf-8:973897
+hands=200:text/html; charset=utf-8:922501
+migration=200:text/html; charset=utf-8:922511
+lions=200:text/html; charset=utf-8:922682
+hero=200:text/html; charset=utf-8:922775
+logo=200:text/html; charset=utf-8:922687
+necklaces=200:text/html; charset=utf-8:923007
+campfire=200:text/html; charset=utf-8:922605

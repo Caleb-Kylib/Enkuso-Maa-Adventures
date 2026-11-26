@@ -103,7 +103,7 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
 }
 
 const footer = document.querySelector('footer');
-if (footer && !footer.querySelector('.footer-main')) {
+if (footer) {
   footer.innerHTML = `
     <div class="footer-main">
       <div>
