@@ -1,118 +1,238 @@
-const toggle = document.querySelector('.menu-toggle');
-const nav = document.querySelector('.site-header nav');
-if (toggle && nav) {
-  if (!nav.id) nav.id = 'main-navigation';
-  toggle.setAttribute('aria-controls', nav.id);
-  const setMenuOpen = open => {
-    nav.classList.toggle('open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+/* Enkuso Maa Adventures — site behaviour (no dependencies) */
+(() => {
+  const doc = document.documentElement;
+  doc.classList.add('js');
+
+  const CONTACT = {
+    email: 'Enkusomaaadventures@gmail.com',
+    whatsapp: '254792629837',
   };
 
-  toggle.addEventListener('click', () => {
-    setMenuOpen(toggle.getAttribute('aria-expanded') !== 'true');
-  });
-  nav.querySelectorAll('a').forEach(link => {
-    if (link.classList.contains('active')) link.setAttribute('aria-current', 'page');
-    link.addEventListener('click', () => setMenuOpen(false));
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && nav.classList.contains('open')) {
-      setMenuOpen(false);
-      toggle.focus();
-    }
-  });
-}
+  const waLink = text => `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`;
 
-document.querySelectorAll('form').forEach(form => {
-  const nameInput = form.querySelector('input[name="name"]');
-  const topicSelect = form.querySelector('select[name="interest"]');
-  const messageInput = form.querySelector('textarea[name="message"]');
-  const status = document.createElement('p');
-  status.className = 'form-status';
-  status.setAttribute('role', 'status');
-  status.setAttribute('aria-live', 'polite');
-  form.append(status);
+  /* ---------- Footer year ---------- */
+  document.querySelectorAll('[data-year]').forEach(el => { el.textContent = String(new Date().getFullYear()); });
 
-  if (nameInput && topicSelect && messageInput) {
-    const item = new URLSearchParams(window.location.search).get('item');
-    const productNames = {
-      'beaded-collar': 'Maasai Beaded Collar',
-      'bangle-set': 'Beaded Bangle Set',
-      'beaded-bracelet': 'Woven Beaded Bracelet',
-      'drop-earrings': 'Beaded Drop Earrings',
-      'beaded-belt': 'Beaded Waist Belt',
-      'beaded-keyring': 'Beaded Keyring',
+  /* ---------- Mobile navigation ---------- */
+  const menuBtn = document.querySelector('.menu-btn');
+  const nav = document.getElementById('site-nav');
+  if (menuBtn && nav) {
+    const icon = menuBtn.querySelector('.icon');
+    const setOpen = open => {
+      nav.classList.toggle('is-open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      if (icon) icon.textContent = open ? 'close' : 'menu';
     };
-    const productName = item && productNames[item];
-
-    if (productName) {
-      topicSelect.value = 'Beads of Hope';
-      messageInput.value = `I'm interested in the ${productName}. Please share current availability, payment, and delivery options.`;
-      messageInput.focus({ preventScroll: true });
-    }
-
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      const data = new FormData(form);
-      const recipient = 'Enkusomaaadventures@gmail.com';
-      const subject = `Enquiry: ${data.get('interest')}`;
-      const body = [
-        `Name: ${data.get('name')}`,
-        `Email: ${data.get('email')}`,
-        `Interest: ${data.get('interest')}`,
-        `Preferred travel date: ${data.get('travel-date') || 'Not specified'}`,
-        `Number of guests: ${data.get('guests') || 'Not specified'}`,
-        '',
-        String(data.get('message') || ''),
-      ].join('\n');
-
-      status.textContent = 'Opening your email app with your enquiry. If it does not open, email us directly at Enkusomaaadventures@gmail.com.';
-      window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    menuBtn.addEventListener('click', () => setOpen(menuBtn.getAttribute('aria-expanded') !== 'true'));
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) { setOpen(false); menuBtn.focus(); }
     });
+    window.matchMedia('(min-width: 1281px)').addEventListener('change', e => { if (e.matches) setOpen(false); });
   }
-});
-// Page transitions and scroll reveals.
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (!reduceMotion && 'IntersectionObserver' in window) {
-  document.documentElement.classList.add('js');
-  requestAnimationFrame(() => document.documentElement.classList.add('page-ready'));
 
-  const revealItems = [
-    ...document.querySelectorAll('main > section:not(.hero):not(.page-hero)'),
-    ...document.querySelectorAll('.service-card'),
-  ];
-  const revealObserver = new IntersectionObserver(
-    entries => entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        revealObserver.unobserve(entry.target);
+  /* ---------- Tabs (itineraries) ---------- */
+  document.querySelectorAll('[data-tabs]').forEach(group => {
+    const tabs = [...group.querySelectorAll('[role="tab"]')];
+    const panels = tabs.map(t => document.getElementById(t.getAttribute('aria-controls'))).filter(Boolean);
+    if (!tabs.length || panels.length !== tabs.length) return;
+
+    const select = (tab, { focus = false, updateHash = false } = {}) => {
+      tabs.forEach((t, i) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        panels[i].hidden = !on;
+      });
+      if (focus) tab.focus();
+      if (updateHash) history.replaceState(null, '', `#${tab.getAttribute('aria-controls')}`);
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab, { updateHash: true }));
+      tab.addEventListener('keydown', e => {
+        let next = null;
+        if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+        if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (e.key === 'Home') next = tabs[0];
+        if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); select(next, { focus: true, updateHash: true }); }
+      });
+    });
+
+    const fromHash = () => {
+      const id = location.hash.slice(1);
+      const match = tabs.find(t => t.getAttribute('aria-controls') === id);
+      if (match) {
+        select(match);
+        document.getElementById(id)?.scrollIntoView({ block: 'start' });
+        return true;
       }
-    }),
-    { threshold: 0.12, rootMargin: '0px 0px -40px' },
-  );
+      return false;
+    };
+    if (!fromHash()) select(tabs.find(t => t.getAttribute('aria-selected') === 'true') || tabs[0]);
+    window.addEventListener('hashchange', fromHash);
 
-  revealItems.forEach((item, index) => {
-    item.style.setProperty('--reveal-delay', `${Math.min(index % 4, 3) * 80}ms`);
-    item.classList.add('will-reveal');
-    revealObserver.observe(item);
+    document.querySelectorAll('[data-open-tab]').forEach(link => {
+      link.addEventListener('click', e => {
+        const target = tabs.find(t => t.getAttribute('aria-controls') === link.dataset.openTab);
+        if (!target) return;
+        e.preventDefault();
+        select(target, { updateHash: true });
+        group.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
   });
 
-  // Never leave content hidden if a browser delays or skips an observer callback.
-  window.setTimeout(() => revealItems.forEach(item => item.classList.add('is-visible')), 1200);
-}
+  /* ---------- Shop filter ---------- */
+  document.querySelectorAll('[data-filter-group]').forEach(bar => {
+    const grid = document.getElementById(bar.dataset.filterGroup);
+    if (!grid) return;
+    const items = [...grid.querySelectorAll('[data-category]')];
+    const status = document.getElementById(`${bar.dataset.filterGroup}-status`);
+    const buttons = [...bar.querySelectorAll('[data-filter]')];
 
-const footer = document.querySelector('footer');
-if (footer) {
-  footer.innerHTML = `
-    <div class="footer-main">
-      <div>
-        <a class="brand" href="index.html"><img class="brand-mark" src="assets/img/enkuso.jpeg" alt="Enkuso Maa Adventures logo" /><span>ENKUSO MAA<small>ADVENTURES</small></span></a>
-        <p class="footer-tagline">Authentic culture. Meaningful journeys.<br />Lasting memories.</p>
-      </div>
-      <div class="footer-column"><p class="footer-label">Explore</p><a href="about.html">About us</a><a href="services.html">Services</a><a href="team.html">Our team</a><a href="beads.html">Beads of Hope</a><a href="insights.html">Insights</a></div>
-      <div class="footer-column"><p class="footer-label">Connect</p><a href="contact.html">Plan your journey</a><a href="mailto:Enkusomaaadventures@gmail.com">Email us</a><a href="https://wa.me/254792629837" target="_blank" rel="noopener">WhatsApp</a></div>
-      <div class="footer-column"><p class="footer-label">Find us</p><p>Maasai Mara<br />Narok County, Kenya</p></div>
-    </div>
-    <div class="footer-bottom"><span>&copy; ${new Date().getFullYear()} Enkuso Maa Adventures</span><span>Made with care in the Mara</span></div>`;
-}
+    buttons.forEach(btn => {
+      const f = btn.dataset.filter;
+      const count = f === 'all' ? items.length : items.filter(i => i.dataset.category === f).length;
+      const badge = btn.querySelector('.count');
+      if (badge) badge.textContent = String(count);
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        let shown = 0;
+        items.forEach(item => {
+          const show = f === 'all' || item.dataset.category === f;
+          item.hidden = !show;
+          if (show) shown += 1;
+        });
+        if (status) status.textContent = `Showing ${shown} ${shown === 1 ? 'piece' : 'pieces'}${f === 'all' ? '' : ` in ${btn.dataset.label || f}`}.`;
+      });
+    });
+  });
+
+  /* ---------- WhatsApp order links ---------- */
+  document.querySelectorAll('[data-order]').forEach(link => {
+    const price = link.dataset.price ? ` (${link.dataset.price})` : '';
+    link.href = waLink(`Hello Enkuso, I'd like to order the ${link.dataset.order}${price} from the Beads of Hope shop. Is it available?`);
+  });
+  document.querySelectorAll('[data-wa]').forEach(link => { link.href = waLink(link.dataset.wa); });
+
+  /* ---------- Enquiry form ---------- */
+  const PREFILL = {
+    trip: {
+      classic: ['classic', 'I would like to book the 3-day Mara Classic Safari.'],
+      'beadwork-journey': ['beadwork-journey', 'I would like to book the 4-day Mara & Beadwork Journey.'],
+      migration: ['migration', 'I would like to book the 6-day Great Migration Safari.'],
+      custom: ['custom', 'I would like a custom Maasai Mara safari.'],
+    },
+    experience: {
+      'half-day': ['culture', 'I would like to book a half-day culture experience.'],
+      'full-day': ['culture', 'I would like to book a full-day culture experience.'],
+    },
+    workshop: {
+      bracelet: ['workshop', 'I would like to book the Bracelet Basics workshop (3 hours).'],
+      collar: ['workshop', 'I would like to book the Colour & Collar Day workshop (full day).'],
+      family: ['workshop', 'I would like to book the Family Bead Circle (2 hours).'],
+    },
+    park: {
+      amboseli: ['expedition', 'I would like to plan a safari expedition to Amboseli National Park.'],
+      tsavo: ['expedition', 'I would like to plan a safari expedition to Tsavo East and West.'],
+      nairobi: ['expedition', 'I would like to book a half day in Nairobi National Park.'],
+      nakuru: ['expedition', 'I would like to plan a safari expedition to Lake Nakuru National Park.'],
+      hellsgate: ['expedition', "I would like to plan a trip to Hell's Gate National Park and Lake Naivasha."],
+      samburu: ['expedition', 'I would like to plan a safari expedition to Samburu National Reserve.'],
+      olpejeta: ['expedition', 'I would like to plan a safari expedition to Ol Pejeta Conservancy.'],
+      aberdare: ['expedition', 'I would like to plan a safari expedition to Aberdare National Park.'],
+      meru: ['expedition', 'I would like to plan a safari expedition to Meru National Park.'],
+    },
+    route: {
+      'rift-mara': ['expedition', 'I would like to plan the 6-day Rift Valley & the Mara route.'],
+      northern: ['expedition', 'I would like to plan the 7-day Northern Circuit route.'],
+      'kili-tsavo': ['expedition', 'I would like to plan the 6-day Kilimanjaro & Tsavo route.'],
+    },
+    gem: {
+      'ngare-ndare': ['gems', 'I would like to plan the Ngare Ndare Forest adventure.'],
+      thomson: ['gems', "I would like to plan a trip to Thomson's Falls."],
+      fourteen: ['gems', 'I would like to plan a trip to Fourteen Falls.'],
+      bogoria: ['gems', 'I would like to plan a trip to Lake Bogoria.'],
+      magadi: ['gems', 'I would like to plan a day trip to Lake Magadi.'],
+      mtkenya: ['gems', 'I would like to plan a Mount Kenya trek to Point Lenana.'],
+      longonot: ['gems', 'I would like to plan a Mount Longonot hike.'],
+      suswa: ['gems', 'I would like to plan a Mount Suswa caves trip.'],
+      marafa: ['gems', 'I would like to plan a visit to the Marafa Depression.'],
+      kakamega: ['gems', 'I would like to plan a trip to Kakamega Forest.'],
+      custom: ['gems', 'I would like to plan a hidden gems adventure.'],
+    },
+    item: {
+      'maasai-collar': ['order', 'I would like to order the Maasai Beaded Collar (KSh 3,500).'],
+      'layered-collar': ['order', 'I would like to order the Layered Celebration Collar (KSh 6,500).'],
+      'bib-necklace': ['order', 'I would like to order the Geometric Bib Necklace (KSh 4,800).'],
+      'kenya-bracelet': ['order', 'I would like to order the Kenya Colours Bracelet (KSh 900).'],
+      'wide-cuff': ['order', 'I would like to order the Wide Beaded Cuff (KSh 1,800).'],
+      'beaded-belt': ['order', 'I would like to order the Beaded Leather Belt (KSh 2,600).'],
+      'drop-earrings': ['order', 'I would like to order the Beaded Drop Earrings (KSh 1,200).'],
+      'ceremonial-set': ['order', 'I would like to commission a Ceremonial Collar & Belt Set (from KSh 12,000).'],
+    },
+  };
+
+  document.querySelectorAll('form[data-enquiry]').forEach(form => {
+    const interest = form.querySelector('[name="interest"]');
+    const message = form.querySelector('[name="message"]');
+    const status = form.querySelector('.form-status');
+    const params = new URLSearchParams(location.search);
+
+    for (const key of Object.keys(PREFILL)) {
+      const entry = PREFILL[key][params.get(key)];
+      if (entry && interest && message) {
+        interest.value = entry[0];
+        message.value = `${entry[1]} Please share availability and the next steps.`;
+        break;
+      }
+    }
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const d = new FormData(form);
+      const label = interest ? interest.options[interest.selectedIndex].text : 'Enquiry';
+      const body = [
+        `Name: ${d.get('name')}`,
+        `Email: ${d.get('email')}`,
+        `Phone / WhatsApp: ${d.get('phone') || 'Not given'}`,
+        `Interested in: ${label}`,
+        `Travel date: ${d.get('travel-date') || 'Flexible'}`,
+        `Guests: ${d.get('guests') || 'Not given'}`,
+        '',
+        String(d.get('message') || ''),
+      ].join('\n');
+      if (status) status.textContent = `Opening your email app with the enquiry. If nothing opens, write to ${CONTACT.email} or message us on WhatsApp.`;
+      location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`Enquiry: ${label}`)}&body=${encodeURIComponent(body)}`;
+    });
+  });
+
+  /* ---------- Newsletter (Savannah Dispatch) ---------- */
+  document.querySelectorAll('form[data-newsletter]').forEach(form => {
+    const status = form.querySelector('.form-status');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const email = new FormData(form).get('email');
+      if (status) status.textContent = 'Opening your email app to confirm your sign-up.';
+      location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Subscribe me to the Savannah Dispatch')}&body=${encodeURIComponent(`Please add ${email} to the Savannah Dispatch.`)}`;
+    });
+  });
+
+  /* ---------- Scroll reveal ---------- */
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const targets = document.querySelectorAll('main > section:not(.hero), main > article > section:not(.hero)');
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    targets.forEach(t => { t.classList.add('reveal'); io.observe(t); });
+    window.addEventListener('beforeprint', () => targets.forEach(t => t.classList.add('is-visible')));
+  }
+})();

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{DESC}}">
+  <meta name="theme-color" content="#2B1D14">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{TITLE}}">
+  <meta property="og:description" content="{{DESC}}">
+  <link rel="icon" href="assets/img/enkuso.jpeg">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=__ICONS__&display=block">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Enkuso Maa Adventures, home">
+        <img src="assets/img/enkuso.jpeg" alt="" width="48" height="48">
+        <span class="brand-text"><span class="brand-name">Enkuso Maa</span><span class="brand-sub">Adventures</span></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="index.html"{{NAV:home}}>Home</a>
+        <a href="safaris.html"{{NAV:safaris}}>Safari Expeditions</a>
+        <a href="hidden-gems.html"{{NAV:gems}}>Hidden Gems</a>
+        <a href="culture.html"{{NAV:culture}}>Culture</a>
+        <a href="beadwork.html"{{NAV:beadwork}}>Beadwork</a>
+        <a href="team.html"{{NAV:team}}>Team</a>
+        <a href="about.html"{{NAV:about}}>About</a>
+        <a href="contact.html"{{NAV:contact}}>Contact</a>
+        <a class="btn btn-primary nav-book" href="contact.html">Book Your Trip</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary header-cta" href="contact.html">Book Your Trip</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="icon" aria-hidden="true">menu</span></button>
+      </div>
+    </div>
+  </header>
+

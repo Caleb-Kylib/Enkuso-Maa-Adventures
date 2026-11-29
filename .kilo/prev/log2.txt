@@ -1,0 +1,8 @@
+magadi2 200 image/jpeg
+magadi3 200 image/jpeg
+longonot2 200 image/jpeg
+longonot3 200 image/jpeg
+longonot4 200 image/jpeg
+samburu2 200 image/jpeg
+hells2 200 image/jpeg
+hells3 200 image/jpeg

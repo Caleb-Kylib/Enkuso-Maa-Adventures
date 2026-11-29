@@ -1,155 +1,424 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Enkuso Maa Adventures — authentic Maasai cultural experiences and meaningful journeys in the Maasai Mara." />
-  <meta name="theme-color" content="#17362e" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Enkuso Maa Adventures | Living Culture, Meaningful Journeys" />
-  <meta property="og:description" content="Experience the Maasai Mara through genuine cultural encounters, meaningful connection, and private safari journeys." />
-  <meta property="og:image" content="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <title>Enkuso Maa Adventures | Living Culture, Meaningful Journeys</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "TravelAgency",
-      "name": "Enkuso Maa Adventures",
-      "description": "Locally rooted Maasai cultural journeys and optional private safari experiences in the Maasai Mara, Kenya.",
-      "email": "Enkusomaaadventures@gmail.com",
-      "telephone": "+254792629837",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Maasai Mara",
-        "addressRegion": "Narok County",
-        "addressCountry": "KE"
-      },
-      "areaServed": {
-        "@type": "Place",
-        "name": "Maasai Mara, Kenya"
-      }
-    }
-  </script>
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Can I book a cultural experience without a safari?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Cultural experiences are the heart of what we do. A private safari is an optional add-on, not a requirement."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can you shape an experience around my interests?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Share what interests you, your preferred dates, and where you are staying, and our team can help shape a personal plan."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "When is the best time to see the Great Migration?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Migration timing varies with rainfall and conditions each year. Contact us with your travel dates and we can discuss what to expect during your visit."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do I start planning?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Send an enquiry, email us, or message us on WhatsApp. We will start with your dates, group, and the kind of experience you have in mind."
-          }
-        }
-      ]
-    }
-  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enkuso Maa Adventures | Maasai Mara Safaris, Culture &amp; Beadwork</title>
+  <meta name="description" content="Private Maasai Mara safaris and expeditions across Kenya's national parks, hidden-gem adventures, cultural experiences and hands-on beadwork workshops with the women of Beads of Hope.">
+  <meta name="theme-color" content="#2B1D14">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Enkuso Maa Adventures | Walk the Mara with those who call it home">
+  <meta property="og:description" content="Maasai Mara safaris, cultural experiences and community beadwork from Narok County, Kenya.">
+  <link rel="icon" href="assets/img/enkuso.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=add,add_circle,airport_shuttle,alarm,arrow_forward,bed,bolt,calendar_month,calendar_today,camping,cancel,chat,check_circle,checkroom,chevron_right,close,cottage,directions_bike,directions_walk,diversity_3,eco,event_seat,expand_less,expand_more,explore,family_restroom,favorite,flight,forest,format_quote,forum,free_breakfast,group,handshake,hiking,hot_tub,info,landscape,lightbulb,local_cafe,local_fire_department,location_on,mail,medical_services,menu,music_note,palette,payments,person,person_pin,pets,photo_camera,pool,record_voice_over,redeem,restaurant,route,schedule,school,sell,send,settings_input_antenna,shopping_bag,storefront,translate,verified,verified_user,visibility,volunteer_activism,water_drop,waving_hand,wb_sunny,wb_twilight&display=block">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <div class="top-bar"><div class="top-bar-inner"><span>MAASAI MARA · KENYA</span><span>Private cultural journeys, rooted in home</span><a href="contact.html">Start planning <span>↗</span></a></div></div>
-  <header class="site-header" id="top">
-    <a class="brand" href="#top" aria-label="Enkuso Maa Adventures home"><img class="brand-mark" src="assets/img/enkuso.jpeg" alt="Enkuso Maa Adventures logo" /><span>ENKUSO MAA<small>ADVENTURES</small></span></a>
-    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
-    <nav aria-label="Main navigation">
-      <a class="active" href="index.html">Home</a><a href="about.html">About us</a><a href="services.html">Services</a><a href="team.html">Team</a><a href="beads.html">Beads of Hope</a><a href="insights.html">Insights</a><a class="nav-cta" href="contact.html">Plan your journey</a>
-    </nav>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Enkuso Maa Adventures, home">
+        <img src="assets/img/enkuso.jpeg" alt="" width="48" height="48">
+        <span class="brand-text"><span class="brand-name">Enkuso Maa</span><span class="brand-sub">Adventures</span></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="safaris.html">Safari Expeditions</a>
+        <a href="hidden-gems.html">Hidden Gems</a>
+        <a href="culture.html">Culture</a>
+        <a href="beadwork.html">Beadwork</a>
+        <a href="team.html">Team</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a class="btn btn-primary nav-book" href="contact.html">Book Your Trip</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary header-cta" href="contact.html">Book Your Trip</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="icon" aria-hidden="true">menu</span></button>
+      </div>
+    </div>
   </header>
 
   <main id="main">
+    <!-- Full-bleed hero -->
     <section class="hero">
-      <div class="hero-image" role="img" aria-label="Maasai warrior standing in the Mara at sunset"></div>
-      <div class="hero-overlay"></div>
-      <div class="hero-copy container">
-        <p class="eyebrow light">MAASAI MARA · KENYA</p>
-        <h1>Where Wildlife Meets<br /><em>Living Culture</em></h1>
-        <p class="lede">Experience the Maasai Mara through genuine cultural encounters, meaningful connection, and — for those who wish — private journeys into the wild.</p>
-        <div class="actions"><a class="button button-red" href="#plan">Plan your journey <span>→</span></a><a class="text-link light" href="#culture">Discover Maasai culture <span>↓</span></a></div>
-      </div>
-      <p class="hero-note">Scroll to begin <span>↓</span></p>
-    </section>
-
-    <section class="intro section container">
-      <div><p class="eyebrow">WELCOME TO ENKUSO</p><h2>The Mara is more<br />than a destination.</h2></div>
-      <div class="intro-copy"><p>It is the sound of cattle returning home at sunset. It is the silence of the savannah before a lion appears. It is stories shared around a fire. It is beadwork created by skilled hands. It is generations of Maasai knowledge passed from one generation to another.</p><p class="accent-copy">At Enkuso Maa Adventures, we bring these worlds together.</p><a class="text-link dark" href="#about">Meet our story <span>→</span></a></div>
-    </section>
-
-    <section class="experiences section" id="experiences">
-      <div class="container section-heading"><div><p class="eyebrow">WAYS TO CONNECT</p><h2>Experiences with<br /><em>meaning</em></h2></div><p>Travel that makes space for real conversation, shared knowledge, and memories rooted in place.</p></div>
-      <div class="experience-grid container">
-        <a class="experience-card culture-card" href="#culture"><div><p class="card-index">01</p><h3>Maasai<br />Culture</h3><p>Meet the people behind the landscape.</p><span class="round-arrow">↗</span></div></a>
-        <a class="experience-card beads-card" href="beads.html"><div><p class="card-index">02</p><h3>Beads<br />of Hope</h3><p>Community empowerment in every bead.</p><span class="round-arrow">↗</span></div></a>
-        <a class="experience-card migration-card" href="#migration"><div><p class="card-index">03</p><h3>Great<br />Migration</h3><p>Witness a timeless rhythm of survival.</p><span class="round-arrow">↗</span></div></a>
-        <a class="experience-card safari-card" href="#safari"><div><p class="card-index">04 · OPTIONAL ADD-ON</p><h3>Private<br />Safaris</h3><p>Time in the field, shaped around your stay.</p><span class="round-arrow">↗</span></div></a>
-      </div>
-    </section>
-
-    <section class="culture section" id="culture">
-      <div class="culture-photo"></div><div class="culture-copy"><p class="eyebrow">MAASAI CULTURAL EXPERIENCES</p><h2>Meet the people<br />behind the landscape.</h2><p class="statement">Culture is not a performance. It is a living heritage.</p><p>Spend time in village life and discover the traditions that shape the Maasai Mara: homes built by hand, the role of cattle, family gatherings, beadwork, traditional dress, and oral storytelling.</p><p>Our cultural days are unhurried and personal — an invitation to listen, ask, and understand the living knowledge of this land.</p><a class="button button-dark" href="#plan">Explore cultural experiences <span>→</span></a></div>
-    </section>
-
-    <section class="beads section" id="beads">
-      <div class="container beads-top"><div><p class="eyebrow light">BEADS OF HOPE</p><h2>Small beads.<br /><em>Lasting change.</em></h2></div><p>Beads of Hope is our commitment to the women, children, and families who carry Maasai culture forward every day.</p></div>
-      <div class="beads-image container"><div class="beads-quote">“Every bead carries a story.<br />And every purchase can help<br />that story continue.”</div></div>
-      <div class="container pillars"><article><b>01</b><h3>Empower<br />Women</h3><p>Honouring the skill and independence of women artisans.</p></article><article><b>02</b><h3>Support<br />Young People</h3><p>Creating a stronger future for the next generation.</p></article><article><b>03</b><h3>Preserve<br />Culture</h3><p>Keeping ancestral craft and knowledge alive.</p></article><article><b>04</b><h3>Create<br />Opportunity</h3><p>Building dignified, sustainable livelihoods.</p></article><article><b>05</b><h3>Support<br />Families</h3><p>Reinvesting directly in community wellbeing.</p></article></div>
-      <div class="center"><a class="button button-cream" href="beads.html">Support Beads of Hope <span>→</span></a></div>
-    </section>
-
-    <section class="about section container" id="about"><div class="about-photo"></div><div class="about-copy"><p class="eyebrow">OUR STORY</p><h2>Guided by<br /><em>home.</em></h2><p>Enkuso Maa Adventures was founded by Dan Nakola, a nature and cultural guide born and raised in the Maasai Mara. His connection to this place is personal: the rhythms of the land, the stories of its people, and the responsibility to welcome guests with care.</p><p>“I want every visitor to leave with more than photographs. I want them to feel the generosity, knowledge, and dignity of my community.”</p><a class="text-link dark" href="#stories">Read Dan’s stories <span>→</span></a></div></section>
-
-    <section class="safari section" id="safari"><div class="container safari-inner"><p class="eyebrow">OPTIONAL ADD-ON EXPERIENCES</p><h2>Add a safari to your<br /><em>cultural journey.</em></h2><p class="safari-intro">Many guests choose to pair their cultural experience with time in the field. We can build a private safari around your cultural itinerary, at your pace.</p><div class="safari-types"><span>Private journeys</span><span>Thoughtful luxury</span><span>Family time</span><span>Photography focus</span></div><a class="button button-dark" href="#plan">Design your stay <span>→</span></a></div></section>
-
-    <section class="migration section" id="migration"><div class="container migration-wrap"><div><p class="eyebrow">SEASONAL HIGHLIGHT</p><h2>The Great<br /><em>Migration</em></h2></div><p>It is survival, instinct, and an ancient movement across the plains. Experience it alongside local guides whose generational ecological understanding reveals more than what is visible at a glance.</p></div></section>
-
-    <section class="stories section container" id="stories"><div class="section-heading"><div><p class="eyebrow">JOURNAL · STORIES FROM HOME</p><h2>Listen a little<br /><em>closer.</em></h2></div><a class="text-link dark" href="insights.html">All stories <span>→</span></a></div><div class="story-grid"><article><p class="story-cat">CULTURE</p><h3>Understanding Maasai Culture Beyond the Tourist Experience</h3><a href="article-culture.html" aria-label="Read Understanding Maasai Culture Beyond the Tourist Experience">Read story →</a></article><article><p class="story-cat">BEADS OF HOPE</p><h3>How Maasai Women Use Beadwork to Tell Stories</h3><a href="article-beadwork-stories.html" aria-label="Read How Maasai Women Use Beadwork to Tell Stories">Read story →</a></article><article><p class="story-cat">FROM THE MARA</p><h3>Why Cattle Are Important to Maasai Life</h3><a href="article-cattle.html" aria-label="Read Why Cattle Are Important to Maasai Life">Read story →</a></article></div></section>
-
-    <section class="faq section" id="faq">
-      <div class="container faq-layout">
-        <div><p class="eyebrow">GOOD TO KNOW</p><h2>Before you<br /><em>make the journey.</em></h2><p>Planning is personal. Here are a few helpful starting points.</p></div>
-        <div class="faq-list">
-          <details><summary>Can I book a cultural experience without a safari?</summary><p>Yes. Cultural experiences are the heart of what we do. A private safari is an optional add-on, not a requirement.</p></details>
-          <details><summary>Can you shape an experience around my interests?</summary><p>Yes. Share what interests you, your preferred dates, and where you are staying, and our team can help shape a personal plan.</p></details>
-          <details><summary>When is the best time to see the Great Migration?</summary><p>Migration timing varies with rainfall and conditions each year. Contact us with your travel dates and we can discuss what to expect during your visit.</p></details>
-          <details><summary>How do I start planning?</summary><p>Send an enquiry, email us, or message us on WhatsApp. We will start with your dates, group, and the kind of experience you have in mind.</p></details>
+      <img class="hero-media" src="assets/img/mara-hero.jpg" alt="A pop-up-roof safari vehicle in tall golden grass, watching the sun set behind acacia trees" fetchpriority="high">
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="hero-badge"><span class="dot" aria-hidden="true"></span>Maasai Mara &amp; Community Craft • Kenya</span>
+          <h1 class="t-display-lg balance">Walk the Mara with those who call it home</h1>
+          <p class="t-body-lg pretty">Private Maasai Mara wildlife safaris paired with unhurried cultural hospitality and hands-on beadwork workshops with the women of Beads of Hope.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="contact.html">Book Your Trip</a>
+            <a class="btn btn-outline-light" href="safaris.html">Explore Safaris</a>
+          </div>
+        </div>
+        <div class="hero-aside">
+          <div class="hero-card">
+            <div class="hero-card-head">
+              <span class="icon icon--fill" aria-hidden="true">verified</span>
+              <span class="t-label-md">Maasai-guided, end to end</span>
+            </div>
+            <p class="t-body-sm on-dark-muted pretty">Our guides were born and raised in the Mara and lead every game drive and village visit. Trips with a beadwork workshop support the women of Beads of Hope.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="plan" id="plan"><div class="container plan-grid"><div><p class="eyebrow light">PLAN YOUR JOURNEY</p><h2>Come as a guest.<br /><em>Leave connected.</em></h2><p>Tell us what calls to you. Dan and the Enkuso team will help shape a journey that feels right for you.</p><p class="contact-links"><a href="mailto:Enkusomaaadventures@gmail.com">Enkusomaaadventures@gmail.com</a><a href="https://wa.me/254792629837" target="_blank" rel="noopener">WhatsApp +254 792 629 837</a></p></div><form class="journey-form"><label>Your name<input required name="name" autocomplete="name" type="text" placeholder="How should we call you?" /></label><label>Email address<input required name="email" autocomplete="email" type="email" placeholder="you@example.com" /></label><label>I'm interested in<select name="interest"><option>Maasai Cultural Experience</option><option>Beads of Hope</option><option>Safari Add-On</option><option>Great Migration</option><option>Not Sure Yet</option></select></label><div class="form-pair"><label>Preferred date<input name="travel-date" type="date" /></label><label>Number of guests<input name="guests" type="number" min="1" inputmode="numeric" placeholder="e.g. 2" /></label></div><label>Tell us a little<textarea name="message" rows="3" placeholder="What would you love to experience?"></textarea></label><button class="button button-red" type="submit">Send enquiry <span>→</span></button></form></div></section>
+    <div class="bead-border" aria-hidden="true"></div>
+
+    <!-- Featured journeys -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-text">
+            <span class="eyebrow">Curated Journeys</span>
+            <h2 class="t-display-md balance">Safaris &amp; cultural immersions shaped by the seasons</h2>
+          </div>
+          <a class="btn btn-outline" href="safaris.html#itineraries">View All Trips</a>
+        </div>
+
+        <div class="cols-3">
+          <article class="card card--hover">
+            <div>
+              <div class="card-media">
+                <img src="assets/img/migration-river.jpg" alt="Thousands of wildebeest crossing the Mara River" loading="lazy">
+                <span class="chip chip-sand">Most Popular</span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span class="loc">Maasai Mara Reserve</span>
+                  <span class="t-label-md muted">Jul – Oct</span>
+                </div>
+                <h3 class="t-headline-sm">Great Migration Safari</h3>
+                <p class="muted pretty">Follow the herds to the Mara River crossings with private game drives, a full culture day and a guided walk on community land.</p>
+                <div class="card-facts">
+                  <span><span class="icon" aria-hidden="true">schedule</span>6 Days</span>
+                  <span><span class="icon" aria-hidden="true">group</span>Max 6 Guests</span>
+                  <span><span class="icon" aria-hidden="true">camping</span>Tented Camp</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-foot">
+              <div class="price"><span class="t-label-sm">From</span><span class="t-mono">$2,480 pp</span></div>
+              <a class="btn btn-primary btn-sm" href="safaris.html#trip-migration">View Itinerary</a>
+            </div>
+          </article>
+
+          <article class="card card--hover">
+            <div>
+              <div class="card-media">
+                <img src="assets/img/beads-necklaces.jpg" alt="Two handmade Maasai beaded collars in blue, orange, red and green" loading="lazy">
+                <span class="chip chip-green">Community Impact</span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span class="loc loc--blue">Beadwork &amp; Culture</span>
+                  <span class="t-label-md muted">All year</span>
+                </div>
+                <h3 class="t-headline-sm">Mara &amp; Beadwork Journey</h3>
+                <p class="muted pretty">Dawn game drives paired with two afternoons at the Beads of Hope institute, where you make your own piece with an artisan.</p>
+                <div class="card-facts">
+                  <span><span class="icon" aria-hidden="true">schedule</span>4 Days</span>
+                  <span><span class="icon" aria-hidden="true">group</span>Max 8 Guests</span>
+                  <span><span class="icon" aria-hidden="true">palette</span>Workshop Incl.</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-foot">
+              <div class="price"><span class="t-label-sm">From</span><span class="t-mono">$1,690 pp</span></div>
+              <a class="btn btn-primary btn-sm" href="safaris.html#trip-beadwork">View Itinerary</a>
+            </div>
+          </article>
+
+          <article class="card card--hover">
+            <div>
+              <div class="card-media">
+                <img src="assets/img/vehicle-lioness.jpg" alt="Guests in a safari Land Cruiser photographing a young lion in the grass" loading="lazy">
+                <span class="chip chip-sand">Best Value</span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span class="loc loc--muted">Nairobi to the Mara</span>
+                  <span class="t-label-md muted">All year</span>
+                </div>
+                <h3 class="t-headline-sm">Mara Classic Safari</h3>
+                <p class="muted pretty">Three days, two nights: the Rift Valley drive, a full day in the reserve and a morning with a Maasai family before heading home.</p>
+                <div class="card-facts">
+                  <span><span class="icon" aria-hidden="true">schedule</span>3 Days</span>
+                  <span><span class="icon" aria-hidden="true">airport_shuttle</span>Van or 4x4</span>
+                  <span><span class="icon" aria-hidden="true">cottage</span>Homestead Visit</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-foot">
+              <div class="price"><span class="t-label-sm">From</span><span class="t-mono">$890 pp</span></div>
+              <a class="btn btn-primary btn-sm" href="safaris.html#trip-classic">View Itinerary</a>
+            </div>
+          </article>
+        </div>
+        <p class="note"><span class="icon" aria-hidden="true">info</span>Prices are indicative per person sharing and change with season, camp and group size. We confirm a full quote before you book.</p>
+      </div>
+    </section>
+
+    <!-- Beyond the Mara -->
+    <section class="section band-low">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-text">
+            <span class="eyebrow">Beyond the Mara</span>
+            <h2 class="t-display-md balance">Safari expeditions and hidden gems across Kenya</h2>
+            <p class="t-body-lg muted pretty">Elephants under Kilimanjaro, rhinos in the Rift Valley, blue forest pools below Mount Kenya and geysers by a lake of flamingos.</p>
+          </div>
+          <div class="btn-row btn-row--tight">
+            <a class="btn btn-outline" href="safaris.html#parks">All Parks</a>
+            <a class="btn btn-primary" href="hidden-gems.html">Hidden Gems</a>
+          </div>
+        </div>
+        <div class="cols-4">
+          <a class="card card--hover card-link" href="safaris.html#parks">
+            <div class="card-media"><img src="assets/img/park-amboseli.jpg" alt="Elephants in Amboseli with Mount Kilimanjaro behind" loading="lazy"><span class="chip chip-sand">Safari Expedition</span></div>
+            <div class="card-body card-body--sm"><span class="loc">Amboseli</span><h3 class="t-headline-sm">Elephants beneath Kilimanjaro</h3></div>
+          </a>
+          <a class="card card--hover card-link" href="safaris.html#parks">
+            <div class="card-media"><img src="assets/img/park-samburu.jpg" alt="A reticulated giraffe feeding in Samburu" loading="lazy"><span class="chip chip-sand">Safari Expedition</span></div>
+            <div class="card-body card-body--sm"><span class="loc">Samburu</span><h3 class="t-headline-sm">The Special Five of the north</h3></div>
+          </a>
+          <a class="card card--hover card-link" href="hidden-gems.html#ngare-ndare">
+            <div class="card-media"><img src="assets/img/gem-ngarendare.jpg" alt="A waterfall pouring into a pool in Ngare Ndare Forest" loading="lazy"><span class="chip chip-blue">Hidden Gem</span></div>
+            <div class="card-body card-body--sm"><span class="loc loc--blue">Ngare Ndare Forest</span><h3 class="t-headline-sm">Blue pools and a canopy walk</h3></div>
+          </a>
+          <a class="card card--hover card-link" href="hidden-gems.html#gems">
+            <div class="card-media"><img src="assets/img/gem-bogoria.jpg" alt="A geyser spouting beside flamingos at Lake Bogoria" loading="lazy"><span class="chip chip-gold">Hidden Gem</span></div>
+            <div class="card-body card-body--sm"><span class="loc loc--blue">Lake Bogoria</span><h3 class="t-headline-sm">Geysers and flamingos</h3></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fleet -->
+    <section class="section band-container">
+      <div class="container">
+        <div class="grid-12">
+          <div class="span-6 stack">
+            <span class="eyebrow">On the Road</span>
+            <h2 class="t-display-md balance">Your seat on the savannah</h2>
+            <p class="t-body-lg muted pretty">Game drives run in 4x4 Land Cruisers and pop-up-roof safari vans built for Mara tracks. The roof lifts so everyone can stand and look out, and each guest gets a window seat.</p>
+            <div class="feature-list">
+              <div class="feature feature--light"><span class="icon" aria-hidden="true">expand_less</span><div><h3>Pop-up roof viewing</h3><p>Stand up for clear, all-round views and photographs.</p></div></div>
+              <div class="feature feature--light"><span class="icon" aria-hidden="true">event_seat</span><div><h3>A window seat for every guest</h3><p>Small groups, so nobody is stuck in the middle.</p></div></div>
+              <div class="feature feature--light"><span class="icon" aria-hidden="true">water_drop</span><div><h3>Ready for long days out</h3><p>Drinking water, binoculars and phone charging on board.</p></div></div>
+            </div>
+            <div class="btn-row"><a class="btn btn-outline" href="safaris.html#fleet">Meet the Fleet</a></div>
+          </div>
+          <div class="span-6">
+            <figure class="frame frame--tall">
+              <img class="img-right" src="assets/img/vehicle-acacia.jpg" alt="A green 4x4 Land Cruiser with its roof raised, parked beside a tall acacia in the Maasai Mara" loading="lazy">
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Beadwork Institute spotlight -->
+    <section class="section band-low">
+      <div class="container">
+        <div class="grid-12">
+          <div class="span-6">
+            <div class="frame">
+              <div class="bead-border bead-border--thin" aria-hidden="true"></div>
+              <img src="assets/img/beading-women.jpg" alt="Three Maasai women in bright shukas threading beads into bracelets" loading="lazy">
+            </div>
+          </div>
+          <div class="span-6 stack pad-left">
+            <span class="eyebrow">Beadwork Training Institute</span>
+            <h2 class="t-display-md balance">Craft alongside Maasai artisans</h2>
+            <p class="t-body-lg muted pretty">Beads of Hope trains women and young people in traditional patterns, quality and small-business skills, then grows its own community trainers. Join a workshop to string your own bracelet or necklace, learn what each colour means, and buy directly from the makers.</p>
+            <div class="stat-grid">
+              <div class="stat"><span class="stat-value c-red">20</span><p>Trainees in the first cohort</p></div>
+              <div class="stat"><span class="stat-value c-blue">3</span><p>Phases, from learner to trainer</p></div>
+              <div class="stat"><span class="stat-value">3 hrs</span><p>Hands-on bracelet workshop</p></div>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="beadwork.html#workshops"><span class="icon" aria-hidden="true">calendar_today</span>Join a Workshop</a>
+              <a class="btn btn-outline" href="beadwork.html#shop">Shop Beadwork</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop preview -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-text">
+            <span class="eyebrow">Handmade in the Mara</span>
+            <h2 class="t-display-md balance">Necklaces, bracelets and belts, made by hand</h2>
+            <p class="t-body-lg muted pretty">Every piece is made by Beads of Hope artisans. Order on WhatsApp and we confirm availability, payment and delivery with you.</p>
+          </div>
+          <a class="btn btn-outline" href="beadwork.html#shop">Visit the Shop</a>
+        </div>
+        <div class="cols-4">
+          <article class="card card--hover product-card">
+            <div>
+              <div class="card-media card-media--square"><img src="assets/img/beads-collars.jpg" alt="Round red, blue and white Maasai beaded collar" loading="lazy"></div>
+              <div class="card-body card-body--sm"><span class="product-cat">Necklaces</span><h3>Maasai Beaded Collar</h3></div>
+            </div>
+            <div class="card-foot card-foot--sm"><span class="t-mono">KSh 3,500</span><a class="btn btn-primary btn-sm" data-order="Maasai Beaded Collar" data-price="KSh 3,500" href="https://wa.me/254792629837" target="_blank" rel="noopener">Order</a></div>
+          </article>
+          <article class="card card--hover product-card">
+            <div>
+              <div class="card-media card-media--square"><img src="assets/img/bracelet-kenya.jpg" alt="Beaded bracelets in the black, red, green and white of the Kenyan flag" loading="lazy"></div>
+              <div class="card-body card-body--sm"><span class="product-cat">Bracelets</span><h3>Kenya Colours Bracelet</h3></div>
+            </div>
+            <div class="card-foot card-foot--sm"><span class="t-mono">KSh 900</span><a class="btn btn-primary btn-sm" data-order="Kenya Colours Bracelet" data-price="KSh 900" href="https://wa.me/254792629837" target="_blank" rel="noopener">Order</a></div>
+          </article>
+          <article class="card card--hover product-card">
+            <div>
+              <div class="card-media card-media--square"><img src="assets/img/hand-beads.jpg" alt="A wide beaded cuff with blue, orange, green and white geometric patterns" loading="lazy"></div>
+              <div class="card-body card-body--sm"><span class="product-cat">Bracelets</span><h3>Wide Beaded Cuff</h3></div>
+            </div>
+            <div class="card-foot card-foot--sm"><span class="t-mono">KSh 1,800</span><a class="btn btn-primary btn-sm" data-order="Wide Beaded Cuff" data-price="KSh 1,800" href="https://wa.me/254792629837" target="_blank" rel="noopener">Order</a></div>
+          </article>
+          <article class="card card--hover product-card">
+            <div>
+              <div class="card-media card-media--square"><img class="img-top" src="assets/img/beads-necklaces.jpg" alt="Layered Maasai collar in cobalt, orange, red and green beads" loading="lazy"></div>
+              <div class="card-body card-body--sm"><span class="product-cat">Necklaces</span><h3>Layered Celebration Collar</h3></div>
+            </div>
+            <div class="card-foot card-foot--sm"><span class="t-mono">KSh 6,500</span><a class="btn btn-primary btn-sm" data-order="Layered Celebration Collar" data-price="KSh 6,500" href="https://wa.me/254792629837" target="_blank" rel="noopener">Order</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Philosophy (dark) -->
+    <section class="section band-dark" id="about">
+      <div class="container">
+        <div class="grid-12">
+          <div class="span-5 stack">
+            <span class="eyebrow eyebrow--gold">Our Philosophy</span>
+            <h2 class="t-display-md balance">Hospitality rooted in dignity, never performance</h2>
+            <p class="t-body-lg on-dark-muted pretty">Enkuso Maa Adventures was founded by Dan Nakola, a guide born and raised in the Maasai Mara. We replace rushed photo stops with real exchange, where guests are welcomed as neighbours and local craft is valued.</p>
+            <div class="feature-list">
+              <div class="feature"><span class="icon" aria-hidden="true">verified_user</span><div><h3>Locally owned and Maasai-guided</h3><p>Run from Narok County by people who grew up on this land.</p></div></div>
+              <div class="feature"><span class="icon" aria-hidden="true">handshake</span><div><h3>Consent-first cultural visits</h3><p>Small groups of 2–8 guests, proper introductions, and you always ask before a photograph.</p></div></div>
+            </div>
+            <div class="btn-row"><a class="btn btn-sand" href="culture.html">Culture Experiences</a><a class="text-link text-link--light" href="about.html">Our story <span class="icon" aria-hidden="true">arrow_forward</span></a></div>
+          </div>
+          <div class="span-7 photo-pair">
+            <figure class="frame frame--dark"><img class="img-top" src="assets/img/women-ceremonial.jpg" alt="Maasai women wearing layered ceremonial beadwork" loading="lazy"></figure>
+            <figure class="frame frame--dark"><img src="assets/img/adumu-kenya.jpg" alt="Maasai men leaping during the adumu jumping dance" loading="lazy"></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Journal preview -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-text">
+            <span class="eyebrow">From the Journal</span>
+            <h2 class="t-display-md balance">Read before you go</h2>
+          </div>
+          <a class="btn btn-outline" href="insights.html">All Stories</a>
+        </div>
+        <div class="cols-3">
+          <a class="card card--hover card-link" href="article-culture.html">
+            <div class="card-media"><img src="assets/img/adumu-jump.jpg" alt="Maasai men in red shukas mid-leap during the adumu" loading="lazy"></div>
+            <div class="card-body"><span class="loc">Culture</span><h3 class="t-headline-sm">Maasai culture beyond the postcard</h3><p class="t-body-sm muted">How to visit with curiosity, respect and time to listen.</p></div>
+          </a>
+          <a class="card card--hover card-link" href="article-bead-colours.html">
+            <div class="card-media"><img class="img-top" src="assets/img/maasai-girls.jpg" alt="Young Maasai women wearing colourful beaded collars" loading="lazy"></div>
+            <div class="card-body"><span class="loc loc--blue">Beadwork</span><h3 class="t-headline-sm">The meaning behind the colours</h3><p class="t-body-sm muted">Red, blue, green, white: what each bead is saying.</p></div>
+          </a>
+          <a class="card card--hover card-link" href="article-migration.html">
+            <div class="card-media"><img src="assets/img/migration-crossing.jpg" alt="A wildebeest leaping down a steep riverbank" loading="lazy"></div>
+            <div class="card-body"><span class="loc loc--green">Seasonal</span><h3 class="t-headline-sm">Living alongside the Great Migration</h3><p class="t-body-sm muted">Two migrations at once: the wild herds and the pastoral ones.</p></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quote & booking CTA -->
+    <section class="section" id="book-trip">
+      <div class="container">
+        <div class="cta-panel">
+          <div class="cta-quote">
+            <span class="icon icon--lg c-gold" aria-hidden="true">format_quote</span>
+            <blockquote class="t-headline-md balance">“I want every visitor to leave with more than photographs. I want them to feel the generosity, knowledge and dignity of my community.”</blockquote>
+            <p class="muted">— Dan Nakola, founder and cultural guide</p>
+          </div>
+          <div class="cta-side">
+            <h2 class="t-headline-sm">Plan your Kenya journey</h2>
+            <p class="muted pretty">Share your travel dates and interests and we will shape an itinerary around you: safari days, culture, beadwork or all three.</p>
+            <div class="btn-row btn-row--tight">
+              <a class="btn btn-primary" href="contact.html">Request Custom Itinerary</a>
+              <a class="btn btn-outline" data-wa="Hello Enkuso, I'd like help planning a Maasai Mara trip." href="https://wa.me/254792629837" target="_blank" rel="noopener"><span class="icon c-green" aria-hidden="true">chat</span>WhatsApp Us</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
-  <a class="whatsapp" href="https://wa.me/254792629837" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">◔<span>Chat with us</span></a>
-  <footer><div class="footer-main"><div><a class="brand" href="#top"><img class="brand-mark" src="assets/img/enkuso.jpeg" alt="Enkuso Maa Adventures logo" /><span>ENKUSO MAA<small>ADVENTURES</small></span></a><p class="footer-tagline">Authentic culture. Meaningful journeys.<br />Lasting memories.</p></div><div class="footer-column"><p class="footer-label">Explore</p><a href="about.html">About us</a><a href="services.html">Services</a><a href="team.html">Our team</a></div><div class="footer-column"><p class="footer-label">Connect</p><a href="contact.html">Plan your journey</a><a href="mailto:Enkusomaaadventures@gmail.com">Email us</a><a href="https://wa.me/254792629837" target="_blank" rel="noopener">WhatsApp</a></div><div class="footer-column"><p class="footer-label">Find us</p><p>Maasai Mara<br />Narok County, Kenya</p></div></div><div class="footer-bottom"><span>© 2026 Enkuso Maa Adventures</span><span>Made with care in the Mara</span></div></footer>
-  <script src="script.js"></script>
+
+  <div class="bead-border" aria-hidden="true"></div>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand--light" href="index.html"><img src="assets/img/enkuso.jpeg" alt="" width="44" height="44"><span class="brand-text"><span class="brand-name">Enkuso Maa Adventures</span><span class="brand-sub">Authentic Culture. Meaningful Journeys.</span></span></a>
+        <p class="footer-text pretty">Maasai-led safaris, cultural experiences and community beadwork from the Maasai Mara, Kenya.</p>
+        <div class="chip-row">
+          <span class="chip chip-dark"><span class="icon c-gold" aria-hidden="true">verified</span>Locally owned · Narok County</span>
+          <span class="chip chip-dark"><span class="icon c-green" aria-hidden="true">eco</span>Community-led beadwork</span>
+        </div>
+      </div>
+      <div class="footer-col footer-col--explore">
+        <h2 class="footer-title">Explore</h2>
+        <ul class="footer-links">
+          <li><a href="safaris.html">Safari Expeditions</a></li>
+          <li><a href="hidden-gems.html">Hidden Gems</a></li>
+          <li><a href="culture.html">Culture Experiences</a></li>
+          <li><a href="beadwork.html">Beadwork Institute</a></li>
+          <li><a href="beadwork.html#shop">Shop Beadwork</a></li>
+          <li><a href="insights.html">Journal</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="team.html">Our Team</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-col--contact">
+        <h2 class="footer-title">Contact &amp; WhatsApp</h2>
+        <ul class="footer-links footer-links--icons">
+          <li><span class="icon" aria-hidden="true">location_on</span>Maasai Mara, Narok County, Kenya</li>
+          <li><span class="icon" aria-hidden="true">mail</span><a href="mailto:Enkusomaaadventures@gmail.com">Enkusomaaadventures@gmail.com</a></li>
+          <li><span class="icon c-green" aria-hidden="true">chat</span><a href="https://wa.me/254792629837" target="_blank" rel="noopener">WhatsApp: +254 792 629 837</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-col--news">
+        <h2 class="footer-title">Savannah Dispatch</h2>
+        <p class="footer-text pretty">Seasonal migration notes, artisan stories and new departure dates.</p>
+        <form class="newsletter" data-newsletter>
+          <label class="sr-only" for="news-email">Email address</label>
+          <input id="news-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+          <button class="btn btn-primary btn-sm" type="submit">Subscribe</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>© <span data-year>2026</span> Enkuso Maa Adventures. Maasai Mara, Kenya.</span>
+        <span><a href="credits.html">Image credits</a> · Made with care in the Mara</span>
+      </div>
+    </div>
+  </footer>
+  <a class="wa-float" href="https://wa.me/254792629837" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><span class="icon" aria-hidden="true">chat</span><span>WhatsApp Us</span></a>
+  <script src="script.js" defer></script>
 </body>
 </html>
