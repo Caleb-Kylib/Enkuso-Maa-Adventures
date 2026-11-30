@@ -135,6 +135,9 @@
       collar: ['workshop', 'I would like to book the Colour & Collar Day workshop (full day).'],
       family: ['workshop', 'I would like to book the Family Bead Circle (2 hours).'],
     },
+    course: {
+      'sign-language': ['sign-language', 'I would like to know more about the Kenyan Sign Language classes at Beads of Hope.'],
+    },
     park: {
       amboseli: ['expedition', 'I would like to plan a safari expedition to Amboseli National Park.'],
       tsavo: ['expedition', 'I would like to plan a safari expedition to Tsavo East and West.'],
