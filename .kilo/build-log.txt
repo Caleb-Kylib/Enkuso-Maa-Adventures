@@ -12,4 +12,5 @@ OK credits.html
 OK culture.html
 OK hidden-gems.html
 OK insights.html
+OK stays.html
 OK team.html

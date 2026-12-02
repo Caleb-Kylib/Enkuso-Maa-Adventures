@@ -792,3 +792,25 @@ html:not(.js) .tab-panel[hidden] { display: block; margin-top: var(--s-sm); }
 .card-link.panel:hover, .card-link.panel:focus-visible { box-shadow: 0 16px 36px -18px rgba(43, 29, 20, 0.35); }
 .card-link.panel .text-link { margin-top: auto; }
 .filter-chip .icon { font-size: 18px; }
+
+/* ---------- Lodges & camps ---------- */
+.lodge-mark {
+  position: relative; height: 224px; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  background: radial-gradient(120% 90% at 50% 0%, #4A3628 0%, var(--dark-surface) 70%);
+  color: var(--on-dark); text-align: center; padding: 24px;
+}
+.lodge-mark::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--bead-pattern) repeat-x left center / 36px 6px; }
+.lodge-mark .icon-badge { width: 64px; height: 64px; background: var(--dark-container); color: var(--gold); }
+.lodge-mark .icon-badge .icon { font-size: 32px; }
+.lodge-mark span.t-label-md { color: var(--on-dark-variant); max-width: 28ch; }
+.lodge-mark .chip { position: absolute; top: 16px; left: 16px; }
+.price-band { font-family: var(--font-mono); font-size: 15px; letter-spacing: 1px; color: var(--on-surface); }
+.price-band .off { color: var(--outline-variant); }
+.pick-list { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--g-md); }
+.pick-list li { display: flex; gap: 12px; align-items: flex-start; padding: 18px; border-radius: var(--r); background: var(--dark-container); border: 1px solid #4D3B30; }
+.pick-list strong { display: block; color: var(--on-dark); font-size: 15px; line-height: 20px; }
+.pick-list span:not(.icon) { font-size: 14px; line-height: 20px; color: var(--on-dark-variant); }
+.pick-list .icon { color: var(--gold); margin-top: 2px; }
+@media (max-width: 1024px) { .pick-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .pick-list { grid-template-columns: 1fr; } }
