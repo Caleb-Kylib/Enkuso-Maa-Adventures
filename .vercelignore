@@ -1,0 +1,8 @@
+# Local build tooling, backups and previews: not part of the public site
+.kilo
+*.ps1
+*.zip
+FETCH_HEAD
+
+# Unused personal photo, kept in the repo but not published
+assets/img/daddy.jpg

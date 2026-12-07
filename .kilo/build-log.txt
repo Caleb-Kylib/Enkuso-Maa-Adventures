@@ -1,3 +1,4 @@
+OK 404.html
 OK about.html
 OK article-adumu.html
 OK article-bead-colours.html

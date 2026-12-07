@@ -814,3 +814,7 @@ html:not(.js) .tab-panel[hidden] { display: block; margin-top: var(--s-sm); }
 .pick-list .icon { color: var(--gold); margin-top: 2px; }
 @media (max-width: 1024px) { .pick-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .pick-list { grid-template-columns: 1fr; } }
+
+.lodge-cta { grid-column: span 2; justify-content: center; gap: 16px; }
+.lodge-cta h3 { color: var(--on-dark); }
+@media (max-width: 640px) { .lodge-cta { grid-column: 1 / -1; } }

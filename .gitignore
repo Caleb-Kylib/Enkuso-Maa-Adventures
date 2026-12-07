@@ -1,0 +1,14 @@
+# Vercel CLI link folder
+.vercel
+
+# Generated or bulky local files (build scripts and page sources in .kilo are kept)
+.kilo/prev/
+.kilo/img-originals/
+.kilo/*.png
+.kilo/*.zip
+.kilo/*.txt
+FETCH_HEAD
+
+# OS / editor
+Thumbs.db
+.DS_Store
