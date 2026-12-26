@@ -964,3 +964,6 @@ html, body { overflow-x: clip; }
   .clock-list li { padding: 14px 0; }
   .clock-time { padding-top: 0; }
 }
+@media (max-width: 768px) {
+  .contact-list a { display: inline-block; padding-block: 10px; margin-block: -10px; }
+}

@@ -1,0 +1,5 @@
+--- small tap targets (390px) ---
+section > a 232x22  (x1, 1 pages)
+--- small text (390px) ---
+section > small 11px
+--- page heights at 390 ---

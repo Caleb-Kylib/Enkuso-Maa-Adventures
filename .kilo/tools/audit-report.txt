@@ -1,25 +1,24 @@
 --- small tap targets (390px) ---
-site-footer > a 88x18  (x19, 19 pages)
-breadcrumb > a 36x42  (x16, 16 pages)
+section > a 232x22  (x1, 1 pages)
 --- small text (390px) ---
-section > small 10px
+section > small 11px
 --- page heights at 390 ---
-404.html 3402px
-about.html 6682px
-article-adumu.html 5311px
-article-bead-colours.html 5180px
-article-beadwork-stories.html 5065px
-article-cattle.html 5191px
-article-culture.html 5477px
-article-guide-day.html 5335px
-article-migration.html 5029px
-beadwork.html 18303px
+404.html 3426px
+about.html 6706px
+article-adumu.html 5335px
+article-bead-colours.html 5204px
+article-beadwork-stories.html 5089px
+article-cattle.html 5215px
+article-culture.html 5501px
+article-guide-day.html 5359px
+article-migration.html 5053px
+beadwork.html 18327px
 contact.html 4702px
-credits.html 12670px
-culture.html 11577px
-hidden-gems.html 14241px
-index.html 14370px
-insights.html 5824px
-safaris.html 22918px
-stays.html 15526px
-team.html 5177px
+credits.html 10132px
+culture.html 11541px
+hidden-gems.html 14183px
+index.html 14394px
+insights.html 5848px
+safaris.html 22886px
+stays.html 15578px
+team.html 5201px
