@@ -10,7 +10,7 @@ const root = path.resolve(__dirname, '..', '..');
   const browser = await chromium.launch({ channel: 'msedge' });
   const ctx = await browser.newContext({ viewport: { width: +width, height: +strip }, reducedMotion: 'reduce' });
   const p = await ctx.newPage();
-  await p.goto('http://localhost:4173/' + pageName + '.html', { waitUntil: 'load' });
+  await p.goto((process.env.BASE || 'http://localhost:4173') + '/' + pageName + '.html', { waitUntil: 'load' });
   await p.evaluate(async () => {
     document.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; });
     await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));

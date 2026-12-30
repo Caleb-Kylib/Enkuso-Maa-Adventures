@@ -6,7 +6,7 @@ const path = require('path');
 
 const root = path.resolve(__dirname, '..', '..');
 const pages = fs.readdirSync(root).filter(f => f.endsWith('.html') && !['beads.html', 'services.html', 'service-private-safari.html', 'service-cultural-experiences.html'].includes(f));
-const widths = [320, 360, 390, 768, 1024, 1280, 1440];
+const widths = (process.env.WIDTHS || '320,360,390,768,1024,1280,1440').split(',').map(Number);
 const takeShots = process.argv.includes('shots');
 const shotDir = path.join(__dirname, 'shots');
 if (takeShots) fs.mkdirSync(shotDir, { recursive: true });
