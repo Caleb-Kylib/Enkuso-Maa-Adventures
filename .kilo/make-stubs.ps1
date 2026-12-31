@@ -1,7 +1,8 @@
 $root = 'c:\Users\HP\Downloads\maa adventures'
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $map = [ordered]@{
-  'beads.html' = @('beadwork.html', 'Beadwork Institute')
+  'beadwork.html' = @('culture.html#beads-of-hope', 'Culture & Beadwork')
+  'beads.html' = @('culture.html#beads-of-hope', 'Culture & Beadwork')
   'services.html' = @('safaris.html', 'Safaris')
   'service-cultural-experiences.html' = @('culture.html', 'Culture Experiences')
   'service-private-safari.html' = @('safaris.html', 'Safaris')

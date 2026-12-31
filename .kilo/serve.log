@@ -3555,3 +3555,27 @@
  HTTP  12/30/2026 11:42:07 PM ::1 Returned 304 in 6 ms
  HTTP  12/30/2026 11:42:07 PM ::1 GET /assets/img/enkuso.jpeg
  HTTP  12/30/2026 11:42:07 PM ::1 Returned 304 in 2 ms
+ HTTP  12/30/2026 11:44:26 PM ::1 GET /stays.html
+ HTTP  12/30/2026 11:44:26 PM ::1 Returned 301 in 0 ms
+ HTTP  12/30/2026 11:44:26 PM ::1 GET /stays
+ HTTP  12/30/2026 11:44:26 PM ::1 Returned 200 in 8 ms
+ HTTP  12/30/2026 11:44:26 PM ::1 GET /style.css
+ HTTP  12/30/2026 11:44:26 PM ::1 Returned 200 in 3 ms
+ HTTP  12/30/2026 11:44:26 PM ::1 GET /assets/img/stay-angama-deck.jpg
+ HTTP  12/30/2026 11:44:26 PM ::1 Returned 200 in 3 ms
+ HTTP  12/30/2026 11:44:26 PM ::1 GET /assets/img/enkuso.jpeg
+ HTTP  12/30/2026 11:44:26 PM ::1 GET /script.js
+ HTTP  12/30/2026 11:44:26 PM ::1 Returned 200 in 1 ms
+ HTTP  12/30/2026 11:44:26 PM ::1 Returned 200 in 1 ms
+ HTTP  12/30/2026 11:44:28 PM ::1 GET /assets/img/stay-ilmoran-tent.jpg
+ HTTP  12/30/2026 11:44:28 PM ::1 Returned 200 in 5 ms
+ HTTP  12/30/2026 11:44:28 PM ::1 GET /assets/img/stay-hilltop-lodge.jpg
+ HTTP  12/30/2026 11:44:28 PM ::1 GET /assets/img/stay-little-governors.jpg
+ HTTP  12/30/2026 11:44:28 PM ::1 Returned 200 in 8 ms
+ HTTP  12/30/2026 11:44:28 PM ::1 Returned 200 in 5 ms
+ HTTP  12/30/2026 11:44:30 PM ::1 GET /assets/img/enkuso.jpeg
+ HTTP  12/30/2026 11:44:30 PM ::1 Returned 304 in 1 ms
+ HTTP  12/30/2026 11:44:30 PM ::1 GET /assets/img/stay-keekorok.jpg
+ HTTP  12/30/2026 11:44:30 PM ::1 GET /assets/img/stay-angama.jpg
+ HTTP  12/30/2026 11:44:30 PM ::1 Returned 200 in 1 ms
+ HTTP  12/30/2026 11:44:30 PM ::1 Returned 200 in 8 ms

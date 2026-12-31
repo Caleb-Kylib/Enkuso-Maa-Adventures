@@ -671,7 +671,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ==========================================================================
    Responsive
    ========================================================================== */
-@media (max-width: 1280px) {
+@media (max-width: 1120px) {
   .site-nav {
     display: none; position: absolute; top: 100%; left: 0; right: 0;
     flex-direction: column; align-items: stretch; gap: 0;
@@ -831,7 +831,7 @@ html, body { overflow-x: clip; }
   .grid-12 > *, .cta-panel > *, .cta-banner > *, .trip-plan > *, .card.featured-story > * { grid-column: auto; }
   .featured-body { padding: 24px; }
 }
-@media (max-width: 1280px) {
+@media (max-width: 1120px) {
   .site-nav { max-height: calc(100dvh - var(--header-h)); overflow-y: auto; overscroll-behavior: contain; }
 }
 
@@ -978,4 +978,65 @@ html, body { overflow-x: clip; }
   .wa-float .icon { font-size: 22px; }
   .summary-list li { flex-wrap: wrap; }
   .summary-list b { margin-left: auto; }
+}
+
+/* ==========================================================================
+   Mobile polish (all pages)
+   ========================================================================== */
+.chip { max-width: 100%; }
+.form-status { overflow-wrap: anywhere; }
+
+/* Menu panel height: 100vh fallback for browsers without dvh */
+@media (max-width: 1120px) {
+  .site-nav { max-height: calc(100vh - var(--header-h)); max-height: calc(100dvh - var(--header-h)); }
+}
+
+/* Touch screens: no "stuck" zoom on cards after a tap */
+@media (hover: none) {
+  .card--hover:hover .card-media img { transform: none; }
+}
+
+@media (max-width: 768px) {
+  /* Hero never taller than the screen below the header, so the CTAs stay above the fold */
+  .hero { min-height: min(560px, calc(100vh - var(--header-h))); min-height: min(560px, calc(100svh - var(--header-h))); }
+  .hero--page { min-height: min(460px, calc(100vh - var(--header-h))); min-height: min(460px, calc(100svh - var(--header-h))); }
+  .hero--short { min-height: min(440px, calc(100vh - var(--header-h))); min-height: min(440px, calc(100svh - var(--header-h))); }
+  .prose h2 { font-size: 24px; line-height: 32px; margin-top: 12px; }
+}
+
+@media (max-width: 640px) {
+  /* Long button labels wrap instead of pushing past the screen edge */
+  .btn { white-space: normal; text-align: center; max-width: 100%; }
+  /* Long chips (e.g. itinerary meal/stay chips) wrap inside their row */
+  .chip { white-space: normal; }
+  .day-meta .chip { padding-block: 6px; }
+
+  /* Card headers and footers drop onto two lines instead of squeezing text */
+  .card-meta { flex-wrap: wrap; row-gap: 8px; }
+  .card-foot { flex-wrap: wrap; row-gap: 12px; }
+
+  .prose { gap: 16px; }
+  .prose > p { font-size: 17px; line-height: 28px; }
+  .prose > p.lede { font-size: 20px; line-height: 28px; }
+  .article-cta { padding: 20px; }
+  .article-cta .btn { flex: 1 1 100%; }
+  .hero-meta { gap: 8px 16px; }
+}
+
+/* Small phones (iPhone SE, older Androids) */
+@media (max-width: 400px) {
+  :root { --page-margin: 16px; }
+  .section { padding-block: 48px; }
+  .cta-panel, .cta-banner { padding: 24px 20px; }
+  .cta-banner { padding-top: 32px; }
+  .form-card, .panel--lg, .ie-card { padding: 20px; }
+  .panel--edge { padding-top: 26px; }
+  .card-body { padding: 20px; }
+  .card-foot { padding-inline: 16px; }
+  .day > summary { padding: 14px 16px; gap: 12px; }
+  .day-body { padding: 4px 16px 16px; }
+  .day-num { width: 44px; height: 44px; }
+  .t-display-md { font-size: 26px; line-height: 32px; }
+  .t-headline-md { font-size: 22px; line-height: 30px; }
+  .hero-card { padding: 20px; }
 }

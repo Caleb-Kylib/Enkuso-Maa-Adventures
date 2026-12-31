@@ -2,7 +2,8 @@
   "cleanUrls": false,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/beads.html", "destination": "/beadwork.html", "permanent": true },
+    { "source": "/beadwork.html", "destination": "/culture.html#beads-of-hope", "permanent": true },
+    { "source": "/beads.html", "destination": "/culture.html#beads-of-hope", "permanent": true },
     { "source": "/services.html", "destination": "/safaris.html", "permanent": true },
     { "source": "/service-private-safari.html", "destination": "/safaris.html", "permanent": true },
     { "source": "/service-cultural-experiences.html", "destination": "/culture.html", "permanent": true }

@@ -37,7 +37,11 @@
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape' && nav.classList.contains('is-open')) { setOpen(false); menuBtn.focus(); }
     });
-    window.matchMedia('(min-width: 1281px)').addEventListener('change', e => { if (e.matches) setOpen(false); });
+    // Tapping anywhere outside the open menu closes it (phones and tablets)
+    document.addEventListener('click', e => {
+      if (nav.classList.contains('is-open') && !nav.contains(e.target) && !menuBtn.contains(e.target)) setOpen(false);
+    });
+    window.matchMedia('(min-width: 1121px)').addEventListener('change', e => { if (e.matches) setOpen(false); });
   }
 
   /* ---------- Tabs (itineraries) ---------- */
@@ -55,6 +59,13 @@
       });
       if (focus) tab.focus();
       if (updateHash) history.replaceState(null, '', `#${tab.getAttribute('aria-controls')}`);
+      // On phones the tab row scrolls sideways: keep the selected tab in view
+      const list = tab.parentElement;
+      if (list && list.scrollWidth > list.clientWidth) {
+        const l = list.getBoundingClientRect();
+        const r = tab.getBoundingClientRect();
+        if (r.left < l.left || r.right > l.right) list.scrollBy({ left: r.left - l.left - (l.width - r.width) / 2 });
+      }
     };
 
     tabs.forEach((tab, i) => {
@@ -255,7 +266,7 @@
       entries.forEach(entry => {
         if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
       });
-    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px -40px 0px' }); // threshold 0: very tall single-column sections on phones must still reveal
     targets.forEach(t => { t.classList.add('reveal'); io.observe(t); });
     window.addEventListener('beforeprint', () => targets.forEach(t => t.classList.add('is-visible')));
   }
